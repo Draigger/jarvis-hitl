@@ -6,3 +6,7 @@ __pycache__/
 .DS_Store
 data/sandbox.json
 .streamlit/secrets.toml
+
+# landing page checker output
+docs/shots/
+docs/.taste-skill/

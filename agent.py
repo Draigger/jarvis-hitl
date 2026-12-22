@@ -1,4 +1,4 @@
-"""Build Your Own Jarvis, the agent.
+"""Jarvis, the agent.
 
 A LangGraph ReAct agent on Groq that connects to jarvis_mcp.py with the standalone
 FastMCP Client over stdio. It converts the discovered MCP tools into LangChain
@@ -31,7 +31,7 @@ import store
 load_dotenv(find_dotenv(usecwd=True))
 log = logging.getLogger(__name__)
 
-# gpt-oss-120b does the cleanest tool-calling on Groq (Week 2 finding), which is what
+# gpt-oss-120b does the cleanest tool-calling on Groq, which is what
 # an MCP agent is all about. Override via GROQ_MODEL.
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 

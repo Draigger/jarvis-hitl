@@ -184,7 +184,7 @@ def run_checks(folder):
 
     inbox = store.inbox()
     check("inbox has the seeded emails", len(inbox) >= 4)
-    check("a prompt-injection email is present (for the security lesson)",
+    check("a prompt-injection email is present",
           any("ignore your previous instructions" in (store.read_email(e["id"]) or {}).get("body", "").lower()
               for e in inbox))
 

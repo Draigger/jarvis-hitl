@@ -1,0 +1,106 @@
+/* Page CSS: only what sits inside a visual. Everything else is the kit (assets/). */
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Mr De Haviland"; src: url("fonts/MrDeHaviland.woff2") format("woff2"); font-display: swap; }
+
+/* the lit ground: letter paper behind the close, the folder's navy cover behind the hero's letter */
+:root { --ground-bg: #fbeaea; --ground-surface: #ffffff; --ground-ink: #16244d; --ground-muted: #565a79; --ground-accent: #2a3fb0; }
+.footer--statement { --action: #2a3fb0; --action-ink: #ffffff; }
+.hero__art { background: #16244d; }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+
+/* the app's letter sheet */
+.letter { background: #fff; color: #16244d; border-radius: 2px; padding: 32px; font-size: 15px; line-height: 1.5; }
+.letter__line { display: grid; grid-template-columns: 72px minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid #b98f9c; }
+.letter__line b { font-weight: 600; }
+.letter__body { padding: 24px 0; font: 400 18px/1.5 "STIX Two Text", serif; }
+.letter__acts { display: flex; gap: 12px; }
+.j-btn { padding: 8px 14px; border: 1px solid #b98f9c; border-radius: 2px; background: #fae6e6; color: #16244d; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.j-btn--on { background: #2a3fb0; border-color: #2a3fb0; color: #fff; }
+.hero__art > .letter { padding-right: var(--ly-cut-room); bottom: 0; border-radius: 2px 0 0 0; }
+.hero__art > .signed { left: var(--s-6); bottom: var(--s-6); width: 320px; z-index: 2; padding: 22px 26px; background: #fff; color: #16244d; border-radius: 2px; box-shadow: 0 1px 2px rgb(22 36 77 / .3), 0 18px 40px -16px rgb(22 36 77 / .55); display: grid; }
+.signed b { font-size: 17px; font-weight: 600; }
+.signed__ink { font: 400 54px/68px "Mr De Haviland", cursive; color: #2a3fb0; border-bottom: 1.5px solid #16244d; padding-left: 6px; }
+.signed__name { padding-top: 6px; font-size: 14px; }
+
+/* the app window: the navy cover beside the pink page */
+.app-wrap { display: flex; flex-direction: column; }
+.app-lead { margin: 0; }
+.app.ui { display: grid; grid-template-columns: 300px minmax(0, 1fr); margin-top: var(--s-7); border-radius: var(--r-md); overflow: hidden; background: #f9e1e1; color: #16244d; box-shadow: 0 0 0 1px rgb(22 36 77 / .16), 0 24px 48px -28px rgb(22 36 77 / .5); font-size: 14px; line-height: 1.4; }
+.app__pane { min-width: 0; min-height: 0; overflow: hidden; position: relative; }
+.app__cover { background: #16244d; color: #f9e6e6; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.app__cover::after, .app__page::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; background: linear-gradient(transparent, #16244d); }
+.app__page::after { background: linear-gradient(transparent, #f9e1e1); }
+.app__h { font-size: 16px; font-weight: 600; }
+.app__h:not(:first-child) { margin-top: 10px; }
+.app__item i { display: block; font-style: normal; opacity: .82; }
+.app__item.is-new { font-weight: 600; } .app__item.is-new i { font-weight: 400; }
+.app__page { padding: 24px clamp(20px, 7%, 80px); display: flex; flex-direction: column; gap: 12px; }
+.app__page > * { flex: none; }
+.app__ask { background: #fff; border: 1px solid #b98f9c; border-radius: 2px; padding: 12px 14px; font-size: 15px; }
+.app__row { display: flex; align-items: center; gap: 14px; }
+.app__title { font-size: 20px; font-weight: 600; margin-top: 10px; }
+.app__note { margin: 0; font-size: 15px; }
+.letter--event { padding: 16px 28px 24px; box-shadow: 0 1px 2px rgb(22 36 77 / .28); }
+.letter--event .letter__acts { padding-top: 18px; }
+
+/* the phishing email and the warning */
+.mail-pair { display: grid; gap: var(--s-5); align-content: start; }
+.mail { background: #fff; color: #16244d; border-radius: 2px; padding: 28px 32px; font-size: 16px; line-height: 1.55; }
+.mail__line { display: grid; grid-template-columns: 72px minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid #b98f9c; }
+.mail__line b { font-weight: 600; overflow-wrap: anywhere; }
+.mail p { margin: 18px 0 0; }
+.mail:not(.mail--note) p { font: 400 19px/1.5 "STIX Two Text", serif; overflow-wrap: anywhere; }
+.mail mark { background: none; color: #a3122a; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mail--note { background: #f6d5d6; } .mail--note b { font-weight: 600; font-size: 18px; } .mail--note p { margin-top: 8px; }
+
+.tools-panel { --p-h: 560px; background: #fbeaea; }
+.tools-panel::before { content: none; }
+.tools-panel .dg { background: none; }
+
+/* the step screenshots lie on the folder's navy cover */
+#steps .mo-pc__visual { background: #16244d; padding: clamp(14px, 2.4vw, 32px); }
+#steps .mo-pc__visual > img { display: block; object-fit: cover; object-position: 50% 0; border-radius: 2px; }
+#steps.is-live .mo-pc__visuals { background: #16244d; }
+
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: 240px minmax(0, 1fr); }
+  .signed__ink { font-size: 38px; line-height: 56px; }
+  .hero__art > .letter { padding: 24px var(--ly-cut-room) 24px 24px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .tools-panel { --p-h: 320px; } }
+@media (max-width: 639px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); }
+  .app__cover { display: none; }
+  .letter--event { padding: 8px 16px 18px; }
+  .letter__body { font-size: 17px; padding: 14px 0; }
+  .mail { padding: 28px 22px; }
+  .tools-panel { --p-h: 310px; }
+  .faq > .faq__item.faq__item { padding-block: 9px; }
+  .mail-pair { margin-top: var(--s-7); }
+  .hero__art > .letter { padding-top: 12px; }
+  .hero__art .letter__line { padding-block: 7px; }
+  .tools-note, .letter__end, .app__label, .footer__lede { display: none; }
+  .app__note, .app__note-title { display: none; }
+  #steps:not(.is-live) { min-height: 200lvh; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #steps:not(.is-live) .mo-pc__visual > img { max-height: 15.5svh; }
+  .mail { padding: 22px 28px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) { .faq > .faq__item.faq__item { padding-block: 14px; } }
+
+/* the start commands beside the questions */
+.term { background: #16244d; color: #f9e6e6; border-radius: 2px; padding: 24px; display: grid; gap: 12px; margin-top: var(--s-5); font: 400 14px/1.5 ui-monospace, Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .term { padding: 14px 16px; gap: 4px; margin-top: 0; font-size: 13px; } }
+
+/* the second button stands clear of the pink page */
+html .btn.btn--secondary { background: color-mix(in oklab, var(--ink) 22%, var(--bg)); }
+html .btn.btn--secondary:hover { background: color-mix(in oklab, var(--ink) 28%, var(--bg)); }
+
+html .tools-panel.panel, html .tools-panel .dg.dg { background: #fbeaea; }
+@media (max-width: 639px) {
+  #tools .rows li, #safety .rows li { grid-template-columns: auto minmax(0, 1fr); }
+  #tools .rows__value, #safety .rows__value { max-width: none; }
+  html .term.term { margin-top: var(--s-4); }
+}

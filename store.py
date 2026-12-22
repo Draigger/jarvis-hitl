@@ -1,7 +1,7 @@
 """The sandbox datastore for Jarvis.
 
 A local JSON file standing in for the user's real inbox / calendar / notes — so the
-capstone runs offline and safely (NO real Gmail, NO OAuth, and the agent can never
+project runs offline and safely (NO real Gmail, NO OAuth, and the agent can never
 actually send anything). Both the MCP server and the app import this module, so they
 share one state via the file.
 

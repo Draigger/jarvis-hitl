@@ -1,8 +1,7 @@
-# Pinned to the exact versions this week was built and tested on (Python 3.12).
-# Exact pins, not ranges: every breakage this course hit in Sept 2026 — a retired
-# model, a moved function, an archived package — arrived as a silent upgrade.
+# Pinned to the exact versions Jarvis was built and tested on (Python 3.12).
+# Exact pins, not ranges, so a silent upgrade cannot break the app.
 # Re-test before bumping any line.
-# The course uses standalone FastMCP for the server, client, and local stdio transport.
+# Standalone FastMCP for the server, client, and local stdio transport.
 fastmcp==4.0.4
 langgraph==1.2.11
 langchain==1.4.0
