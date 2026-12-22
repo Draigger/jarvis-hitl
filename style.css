@@ -1,0 +1,68 @@
+/* Letter sheets and signatures. Colours, fonts and radii live in .streamlit/config.toml. */
+
+h1 { letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+
+/* Streamlit fades captions too far for these backgrounds */
+[data-testid="stCaptionContainer"] { color: inherit; opacity: 0.85; }
+
+/* A letter waiting to be signed */
+[class*="st-key-sheet_"] [data-testid="stForm"] {
+  background: #fff;
+  border: 0;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  box-shadow: 0 1px 2px rgb(22 36 77 / 0.28);
+}
+/* Envelope lines: label and value on one ruled line */
+[class*="st-key-line_"] [data-testid="stTextInput"] {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #b98f9c;
+}
+[class*="st-key-line_"] [data-testid="stTextInput"]:focus-within { box-shadow: 0 2px 0 #2a3fb0; }
+[class*="st-key-line_"] label { flex: 0 0 4.5rem; min-height: 0; margin: 0; }
+[class*="st-key-line_"] [data-testid="stTextInputRootElement"] { flex: 1; border: 0; background: none; }
+[class*="st-key-line_"] input { font-weight: 600; }
+
+[class*="st-key-body_"] [data-testid="stTextAreaRootElement"]:not(:focus-within) { border-color: transparent; }
+[class*="st-key-body_"] textarea {
+  font-family: "STIX Two Text", serif;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  padding-inline: 0;
+  resize: none;
+}
+[class*="st-key-body_"] [data-testid="stTextAreaRootElement"]:focus-within textarea { padding-inline: 0.6rem; }
+
+/* The place to sign, empty until a person approves */
+.signature { max-width: 19rem; }
+.signature .ink {
+  height: 4.25rem;
+  border-bottom: 1.5px solid #16244d;
+  font: 400 3.5rem/4.75rem "Mr De Haviland", cursive;
+  color: #2a3fb0;
+  white-space: nowrap;
+}
+.signature .ink span { display: inline-block; padding: 0 1rem 0 0.5rem; }
+.signature .printed { padding-top: 0.4rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+
+/* The signed copy, shown once after approval */
+.signed {
+  background: #fff;
+  padding: clamp(1.25rem, 5vw, 2rem) clamp(1.25rem, 5vw, 2.75rem);
+  box-shadow: 0 1px 2px rgb(22 36 77 / 0.28);
+}
+.signed strong { font-size: 1.25rem; font-weight: 650; }
+.signed p { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .signed .ink span { animation: sign 1.1s cubic-bezier(0.45, 0, 0.4, 1) 0.15s backwards; }
+}
+@keyframes sign {
+  from { clip-path: inset(-50% 100% -50% 0); }
+  to { clip-path: inset(-50% 0 -50% 0); }
+}
+
+/* Sidebar lists */
+ul.ledger.ledger { list-style: none; margin: 0; padding: 0; }
+ul.ledger.ledger li { margin: 0; padding: 0.45rem 0; font-size: 0.9rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ledger .sub { display: block; opacity: 0.8; }
+.ledger .unread { font-weight: 700; }

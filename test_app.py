@@ -46,24 +46,24 @@ def main():
             patch.object(agent, "run_jarvis", fake_run):
         app, other = open_app(), open_app()
         app.text_input(key="user_name").set_value("Asha")
-        click(app, "Run Jarvis")
+        click(app, "Ask Jarvis")
         check("a run shows a draft using the visitor's name", app.text_area(key="body_p1").value == "Wed? Asha")
         other.run()
         check("another visitor does not see it", not sandbox(other).pending())
 
         app.text_input(key="to_p1").set_value(" ")
-        click(app, "Approve")
+        click(app, "Approve and send")
         check("an empty field blocks approval", app.error and not sandbox(app).outbox())
         app.text_input(key="to_p1").set_value("Priya")
         app.text_area(key="body_p1").set_value("Thu?")
-        click(app, "Approve")
+        click(app, "Approve and send")
         check("approving sends the edited text", sandbox(app).outbox()[0]["body"] == "Thu?")
 
-        click(app, "Run Jarvis")
-        click(app, "Ask for a revision")
+        click(app, "Ask Jarvis")
+        click(app, "Redraft")
         check("a revision needs feedback", app.error and app.session_state.runs == 2)
         app.text_input(key="feedback_p2").set_value("Shorter")
-        click(app, "Ask for a revision")
+        click(app, "Redraft")
         check("a revision replaces the draft and counts as a run",
               [p["id"] for p in sandbox(app).pending()] == ["p3"] and app.session_state.runs == 3)
         click(app, "Reject")
@@ -71,15 +71,15 @@ def main():
         check("no page errors so far", not app.exception)
 
         with patch.object(agent, "run_jarvis", failing_run):
-            click(app, "Run Jarvis")
+            click(app, "Ask Jarvis")
         check("a failure shows its plain message", app.error[0].value == "Plain message.")
 
         app.session_state.runs = 9
-        click(app, "Run Jarvis")
-        run_button = next(b for b in app.button if b.label == "Run Jarvis")
+        click(app, "Ask Jarvis")
+        run_button = next(b for b in app.button if b.label == "Ask Jarvis")
         check("the run limit disables the button", run_button.disabled)
         app.text_input(key="feedback_p4").set_value("Shorter")
-        click(app, "Ask for a revision")
+        click(app, "Redraft")
         check("the limit covers revisions and keeps the draft",
               app.session_state.runs == 10 and len(sandbox(app).pending()) == 1 and app.error)
     print("\n✅ All UI tests passed.")

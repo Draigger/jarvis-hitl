@@ -31,6 +31,9 @@ streamlit run app.py          # the approval UI
 | `jarvis_mcp.py` | A standalone FastMCP server over local stdio, exposing seven tools |
 | `store.py` | The sandbox: inbox, calendar, notes, and the `pending` queue |
 | `app.py` | Streamlit approval UI — edit, approve, reject or ask for a revision |
+| `.streamlit/config.toml` | Theme: colours, fonts and corners |
+| `style.css` | Letter-sheet and signature styling the theme cannot express |
+| `static/` | Fonts, served by the app: Schibsted Grotesk, STIX Two Text, Mr De Haviland (all from Google Fonts) |
 | `run.py` | CLI, including `--demo` |
 | `test_offline.py` | Offline tests for the store, agent and MCP server |
 | `test_app.py` | Offline tests for the UI |

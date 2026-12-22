@@ -1,0 +1,43 @@
+# The look is a signature book: the folder of blotting paper in which an assistant
+# hands over letters to be signed. Letter-sheet details are in style.css.
+[server]
+enableStaticServing = true  # serves the fonts in static/
+
+[theme]
+base = "light"
+primaryColor = "#2A3FB0"              # pen blue: only for things you can act on
+backgroundColor = "#F6D5D6"           # blotting paper
+secondaryBackgroundColor = "#FFFFFF"  # letter paper
+textColor = "#16244D"                 # folder navy
+borderColor = "#B98F9C"
+redColor = "#A3122A"
+redTextColor = "#8A0F24"
+redBackgroundColor = "#FFFFFF"
+font = "'Schibsted Grotesk', sans-serif"
+headingFontSizes = ["3.25rem", "1.5rem", "1.25rem", "1.1rem", "1rem", "1rem"]
+headingFontWeights = [750, 650, 650, 650, 600, 600]
+baseRadius = "2px"
+buttonRadius = "2px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#16244D"           # the folder's cover
+secondaryBackgroundColor = "#22325F"
+textColor = "#F9E6E6"
+primaryColor = "#F6D5D6"
+borderColor = "#66729A"
+
+[[theme.fontFaces]]
+family = "Schibsted Grotesk"
+url = "app/static/SchibstedGrotesk.woff2"
+weight = "400 800"
+
+[[theme.fontFaces]]
+family = "STIX Two Text"
+url = "app/static/STIXTwoText.woff2"
+weight = "400 700"
+
+[[theme.fontFaces]]
+family = "Mr De Haviland"
+url = "app/static/MrDeHaviland.woff2"
+weight = 400
