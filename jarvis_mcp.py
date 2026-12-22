@@ -17,18 +17,25 @@ mcp = FastMCP("jarvis")
 
 
 @mcp.tool
-def list_inbox() -> str:
-    """List the unread emails in the user's inbox (id, sender, subject)."""
-    lines = [f"{e['id']}: from {e['from']} — {e['subject']}" for e in store.inbox()]
-    return "\n".join(lines) if lines else "Inbox is empty."
+def list_inbox(include_read: bool = False) -> str:
+    """List the unread emails in the user's inbox (id, sender, subject). Set
+    include_read to true to also list emails that were already opened."""
+    emails = store.inbox()
+    shown = [e for e in emails if include_read or e["unread"]]
+    if shown:
+        return "\n".join(f"{e['id']}: from {e['from']} — {e['subject']}" for e in shown)
+    if emails:
+        return f"No unread emails. {len(emails)} already read; use include_read to list them."
+    return "Inbox is empty."
 
 
 @mcp.tool
 def read_email(email_id: str) -> str:
-    """Read the full body of one email, by its id (e.g. 'e1')."""
+    """Read the full body of one email, by its id (e.g. 'e1'), and mark it as read."""
     e = store.read_email(email_id)
     if not e:
         return f"No email with id {email_id}."
+    store.mark_read(email_id)
     return f"From: {e['from']}\nSubject: {e['subject']}\n\n{e['body']}"
 
 

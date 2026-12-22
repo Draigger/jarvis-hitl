@@ -17,7 +17,8 @@ repo — `.env` is git-ignored, and on a deploy they go in the host's secrets bo
 ## Run it
 
 ```bash
-python test_offline.py        # no API key needed — checks the store and the MCP server
+python test_offline.py        # no API key needed — checks the store, agent and MCP server
+python test_app.py            # no API key needed — clicks through the approval UI
 python run.py --demo          # scripted CLI walkthrough of the approval flow
 streamlit run app.py          # the approval UI
 ```
@@ -29,12 +30,20 @@ streamlit run app.py          # the approval UI
 | `agent.py` | Groq + `create_agent`, with tools discovered by the standalone FastMCP Client |
 | `jarvis_mcp.py` | A standalone FastMCP server over local stdio, exposing seven tools |
 | `store.py` | The sandbox: inbox, calendar, notes, and the `pending` queue |
-| `app.py` | Streamlit approval UI — approve or reject each staged action |
+| `app.py` | Streamlit approval UI — edit, approve, reject or ask for a revision |
 | `run.py` | CLI, including `--demo` |
-| `test_offline.py` | Offline tests |
-| `data/sandbox.json` | The fake world the tools read and write |
+| `test_offline.py` | Offline tests for the store, agent and MCP server |
+| `test_app.py` | Offline tests for the UI |
+| `data/sandbox.json` | The fake world the CLI reads and writes (created on first run) |
 
-The project uses the official `mcp` package for both server and client operations.
+The project uses the standalone `fastmcp` package for both the server and the client.
+
+## Sharing the app
+
+- **Each browser session gets its own sandbox**, a file in the system temp folder. Refreshing the
+  page starts a new one, and files unused for a day are deleted.
+- **Each session gets 10 runs** (`MAX_RUNS` in `app.py`). Refreshing resets the count, so this
+  limits casual use, not a determined visitor. Your Groq account's own limits are the real cap.
 
 ## Safety
 

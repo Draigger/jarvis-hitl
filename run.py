@@ -6,7 +6,7 @@
 import sys
 
 import store
-from agent import run_jarvis
+from agent import JarvisError, run_jarvis
 
 DEMO_TASK = (
     "Check my unread inbox. Draft a reply to my manager to set up the Q3 roadmap sync "
@@ -32,7 +32,10 @@ def main() -> None:
     print("🤖  BUILD YOUR OWN JARVIS  (sandbox reset)\n")
     print(f"You: {task}\n")
 
-    reply = run_jarvis(task, verbose=verbose)
+    try:
+        reply = run_jarvis(task, verbose=verbose)
+    except JarvisError as error:
+        sys.exit(f"Error: {error}")
     print(f"\nJARVIS: {reply}")
 
     pend = store.pending()
